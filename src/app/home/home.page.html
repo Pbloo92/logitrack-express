@@ -9,36 +9,11 @@
   <h2>Paquetes pendientes de inspección</h2>
 
   @for (packageItem of packages(); track packageItem.id) {
-    <ion-card>
-      <ion-card-header>
-        <ion-card-title>
-          {{ packageItem.trackingCode }}
-        </ion-card-title>
-      </ion-card-header>
-
-      <ion-card-content>
-        <p><strong>Destino:</strong> {{ packageItem.destinationHub }}</p>
-        <p><strong>Peso:</strong> {{ packageItem.weightKg }} kg</p>
-        <p><strong>Prioridad:</strong> {{ packageItem.priority }}</p>
-        <p><strong>Estado:</strong> {{ packageItem.status }}</p>
-
-        @if (packageItem.status === 'IN_TRANSIT') {
-          <ion-button
-            expand="block"
-            color="success"
-            (click)="inspectPackage(packageItem.id)">
-            Inspeccionar
-          </ion-button>
-
-          <ion-button
-            expand="block"
-            color="danger"
-            (click)="rejectPackage(packageItem.id)">
-            Rechazar
-          </ion-button>
-        }
-      </ion-card-content>
-    </ion-card>
+    <app-package-card
+      [packageItem]="packageItem"
+      (inspect)="inspectPackage($event)"
+      (reject)="rejectPackage($event)">
+    </app-package-card>
   }
 
 </ion-content>

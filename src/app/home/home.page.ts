@@ -3,16 +3,11 @@ import {
   IonHeader,
   IonToolbar,
   IonTitle,
-  IonContent,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
-  IonButton
+  IonContent
 } from '@ionic/angular';
 
 import { PackageService } from '../services/package.service';
-import { WarehousePackage } from '../models/package.model';
+import { PackageCardComponent } from '../components/package-card/package-card.component';
 
 @Component({
   selector: 'app-home',
@@ -23,11 +18,7 @@ import { WarehousePackage } from '../models/package.model';
     IonToolbar,
     IonTitle,
     IonContent,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardContent,
-    IonButton
+    PackageCardComponent
   ],
 })
 export class HomePage {
