@@ -4,8 +4,15 @@ import {
   IonCardHeader,
   IonCardTitle,
   IonCardContent,
-  IonButton
+  IonButton,
+  IonIcon
 } from '@ionic/angular';
+
+import { addIcons } from 'ionicons';
+import {
+  checkmarkCircleOutline,
+  closeCircleOutline
+} from 'ionicons/icons';
 
 import { WarehousePackage } from '../../models/package.model';
 
@@ -19,22 +26,37 @@ import { WarehousePackage } from '../../models/package.model';
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    IonButton
+    IonButton,
+    IonIcon
   ],
 })
 export class PackageCardComponent {
 
   readonly packageItem = input.required<WarehousePackage>();
 
-  readonly inspect = output<string>();
-  readonly reject = output<string>();
+  readonly statusChange = output<{
+    id: string;
+    newStatus: WarehousePackage['status'];
+  }>();
+
+  constructor() {
+    addIcons({
+      checkmarkCircleOutline,
+      closeCircleOutline
+    });
+  }
 
   onInspect(): void {
-    this.inspect.emit(this.packageItem().id);
+    this.statusChange.emit({
+      id: this.packageItem().id,
+      newStatus: 'INSPECTED'
+    });
   }
 
   onReject(): void {
-    this.reject.emit(this.packageItem().id);
+    this.statusChange.emit({
+      id: this.packageItem().id,
+      newStatus: 'REJECTED'
+    });
   }
-
 }
