@@ -7,8 +7,16 @@ import {
   IonItem,
   IonItemSliding,
   IonItemOptions,
-  IonItemOption
+  IonItemOption,
+  IonButton,
+  IonIcon
 } from '@ionic/angular';
+
+import { addIcons } from 'ionicons';
+import {
+  checkmarkCircleOutline,
+  closeCircleOutline
+} from 'ionicons/icons';
 
 import { WarehousePackage } from '../../models/package.model';
 
@@ -25,7 +33,9 @@ import { WarehousePackage } from '../../models/package.model';
     IonItem,
     IonItemSliding,
     IonItemOptions,
-    IonItemOption
+    IonItemOption,
+    IonButton,
+    IonIcon
   ],
 })
 export class PackageCardComponent {
@@ -37,8 +47,17 @@ export class PackageCardComponent {
     newStatus: WarehousePackage['status'];
   }>();
 
-  async onInspect(slidingItem: IonItemSliding): Promise<void> {
-    await slidingItem.close();
+  constructor() {
+    addIcons({
+      checkmarkCircleOutline,
+      closeCircleOutline
+    });
+  }
+
+  async onInspect(slidingItem?: IonItemSliding): Promise<void> {
+    if (slidingItem) {
+      await slidingItem.close();
+    }
 
     this.statusChange.emit({
       id: this.packageItem().id,
@@ -46,8 +65,10 @@ export class PackageCardComponent {
     });
   }
 
-  async onReject(slidingItem: IonItemSliding): Promise<void> {
-    await slidingItem.close();
+  async onReject(slidingItem?: IonItemSliding): Promise<void> {
+    if (slidingItem) {
+      await slidingItem.close();
+    }
 
     this.statusChange.emit({
       id: this.packageItem().id,

@@ -87,12 +87,24 @@
       <ion-item-option
         color="success"
         (click)="onInspect(slidingItem)">
+
+        <ion-icon
+          slot="start"
+          name="checkmark-circle-outline">
+        </ion-icon>
+
         Inspeccionar
       </ion-item-option>
 
       <ion-item-option
         color="danger"
         (click)="onReject(slidingItem)">
+
+        <ion-icon
+          slot="start"
+          name="close-circle-outline">
+        </ion-icon>
+
         Rechazar
       </ion-item-option>
 
