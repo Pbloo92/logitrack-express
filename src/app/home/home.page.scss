@@ -1,11 +1,10 @@
-
 :host {
   --page-background: #eef2f8;
   --surface: #ffffff;
   --primary-dark: #14243a;
   --primary: #2457a7;
   --text-main: #17263c;
-  --text-secondary: #68778c;
+  --text-secondary: #526176;
 }
 
 /* Página */
@@ -42,7 +41,7 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #4678c5;
+  color: #315b91;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 1.6px;
@@ -76,7 +75,7 @@
 .search-container ion-searchbar {
   --background: #ffffff;
   --color: #17263c;
-  --placeholder-color: #7c899b;
+  --placeholder-color: #596a80;
   --icon-color: #54708f;
   --clear-button-color: #54708f;
   --border-radius: 14px;
