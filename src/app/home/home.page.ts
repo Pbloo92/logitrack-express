@@ -1,3 +1,4 @@
+
 import { Component, computed, inject, signal } from '@angular/core';
 import {
   IonHeader,
@@ -46,17 +47,25 @@ export class HomePage {
     const term = this.searchTerm().trim().toLowerCase();
     const priority = this.selectedPriority();
 
-    return this.packages().filter(packageItem => {
-      const matchesSearch = packageItem.trackingCode
-        .toLowerCase()
-        .includes(term);
-
-      const matchesPriority = priority === 'ALL'
-        || packageItem.priority === priority;
-
-      return matchesSearch && matchesPriority;
-    });
+    return this.packages().filter(packageItem =>
+      this.matchesFilters(packageItem, term, priority)
+    );
   });
+
+  private matchesFilters(
+    packageItem: WarehousePackage,
+    term: string,
+    priority: WarehousePackage['priority'] | 'ALL'
+  ): boolean {
+    const matchesSearch = packageItem.trackingCode
+      .toLowerCase()
+      .includes(term);
+
+    const matchesPriority = priority === 'ALL'
+      || packageItem.priority === priority;
+
+    return matchesSearch && matchesPriority;
+  }
 
   onSearchChange(value: string | null | undefined): void {
     this.searchTerm.set(value ?? '');
