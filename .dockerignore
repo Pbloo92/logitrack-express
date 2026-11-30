@@ -1,0 +1,9 @@
+node_modules
+www
+.angular
+.git
+.vscode
+e2e
+coverage
+playwright-report
+test-results

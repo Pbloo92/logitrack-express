@@ -1,0 +1,11 @@
+services:
+  localstack:
+    image: localstack/localstack:4.4.0
+    container_name: logitrack-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEBUG=1
+    volumes:
+      - ./localstack:/var/lib/localstack
