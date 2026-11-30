@@ -4,15 +4,11 @@ import {
   IonCardHeader,
   IonCardTitle,
   IonCardContent,
-  IonButton,
-  IonIcon
+  IonItem,
+  IonItemSliding,
+  IonItemOptions,
+  IonItemOption
 } from '@ionic/angular';
-
-import { addIcons } from 'ionicons';
-import {
-  checkmarkCircleOutline,
-  closeCircleOutline
-} from 'ionicons/icons';
 
 import { WarehousePackage } from '../../models/package.model';
 
@@ -26,8 +22,10 @@ import { WarehousePackage } from '../../models/package.model';
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    IonButton,
-    IonIcon
+    IonItem,
+    IonItemSliding,
+    IonItemOptions,
+    IonItemOption
   ],
 })
 export class PackageCardComponent {
@@ -39,21 +37,18 @@ export class PackageCardComponent {
     newStatus: WarehousePackage['status'];
   }>();
 
-  constructor() {
-    addIcons({
-      checkmarkCircleOutline,
-      closeCircleOutline
-    });
-  }
+  async onInspect(slidingItem: IonItemSliding): Promise<void> {
+    await slidingItem.close();
 
-  onInspect(): void {
     this.statusChange.emit({
       id: this.packageItem().id,
       newStatus: 'INSPECTED'
     });
   }
 
-  onReject(): void {
+  async onReject(slidingItem: IonItemSliding): Promise<void> {
+    await slidingItem.close();
+
     this.statusChange.emit({
       id: this.packageItem().id,
       newStatus: 'REJECTED'

@@ -1,8 +1,39 @@
-
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+  margin-bottom: 12px;
+}
+
+/* Contenedor del deslizamiento */
+
+ion-item-sliding {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  --background: transparent;
+  overflow: hidden;
+}
+
+/* Contenedor de Ionic */
+
+ion-item {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  --background: transparent;
+  --border-width: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+}
+
+ion-item::part(native) {
+  background: transparent;
+  padding: 0;
+  margin: 0;
 }
 
 /* Tarjeta */
@@ -165,4 +196,50 @@ ion-card-content {
 .status-rejected {
   background: #fde4e7;
   color: #9f2738;
+}
+
+/* Acciones deslizables */
+
+ion-item-options {
+  background: transparent;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+}
+
+/* Botones compactos */
+
+ion-item-option {
+  flex: 0 0 112px;
+  height: 64px;
+  margin: 0 4px;
+
+  --border-radius: 16px;
+  --background: transparent;
+  --color: inherit;
+}
+
+/* Inspeccionar */
+
+ion-item-option[color="success"] {
+  --background: #dcf5e8;
+  --color: #176b3e;
+}
+
+/* Rechazar */
+
+ion-item-option[color="danger"] {
+  --background: #fde4e7;
+  --color: #9f2738;
+}
+
+/* Acabado visual */
+
+ion-item-option::part(native) {
+  height: 64px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(20, 36, 58, 0.08);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.2px;
 }

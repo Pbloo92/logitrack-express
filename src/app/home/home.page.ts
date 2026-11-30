@@ -8,10 +8,7 @@ import {
   IonItem,
   IonSelect,
   IonSelectOption,
-  IonList,
-  IonItemSliding,
-  IonItemOptions,
-  IonItemOption
+  IonList
 } from '@ionic/angular';
 
 import { PackageService } from '../services/package.service';
@@ -32,9 +29,6 @@ import { WarehousePackage } from '../models/package.model';
     IonSelect,
     IonSelectOption,
     IonList,
-    IonItemSliding,
-    IonItemOptions,
-    IonItemOption,
     PackageCardComponent
   ],
 })
@@ -79,19 +73,10 @@ export class HomePage {
     }
   }
 
-  async inspectPackage(
-    id: string,
-    slidingItem: IonItemSliding
-  ): Promise<void> {
-    await slidingItem.close();
-    this.packageService.updateStatus(id, 'INSPECTED');
-  }
-
-  async rejectPackage(
-    id: string,
-    slidingItem: IonItemSliding
-  ): Promise<void> {
-    await slidingItem.close();
-    this.packageService.updateStatus(id, 'REJECTED');
+  onPackageStatusChange(event: {
+    id: string;
+    newStatus: WarehousePackage['status'];
+  }): void {
+    this.packageService.updateStatus(event.id, event.newStatus);
   }
 }

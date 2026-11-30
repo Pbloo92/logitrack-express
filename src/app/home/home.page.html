@@ -60,33 +60,10 @@
 
     @for (packageItem of filteredPackages(); track packageItem.id) {
 
-      <ion-item-sliding #slidingItem class="package-sliding">
-
-        <ion-item lines="none" class="package-item">
-          <app-package-card
-            [packageItem]="packageItem">
-          </app-package-card>
-        </ion-item>
-
-        @if (packageItem.status === 'IN_TRANSIT') {
-          <ion-item-options side="end" class="package-actions">
-
-            <ion-item-option
-              color="success"
-              (click)="inspectPackage(packageItem.id, slidingItem)">
-              Inspeccionar
-            </ion-item-option>
-
-            <ion-item-option
-              color="danger"
-              (click)="rejectPackage(packageItem.id, slidingItem)">
-              Rechazar
-            </ion-item-option>
-
-          </ion-item-options>
-        }
-
-      </ion-item-sliding>
+      <app-package-card
+        [packageItem]="packageItem"
+        (statusChange)="onPackageStatusChange($event)">
+      </app-package-card>
 
     } @empty {
       <div class="empty-state">

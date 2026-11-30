@@ -1,75 +1,103 @@
-<ion-card
-  [class.package-in-transit]="packageItem().status === 'IN_TRANSIT'"
-  [class.package-inspected]="packageItem().status === 'INSPECTED'"
-  [class.package-rejected]="packageItem().status === 'REJECTED'">
+<ion-item-sliding #slidingItem class="package-sliding">
 
-  <ion-card-header>
+  <ion-item lines="none" class="package-item">
 
-    <div class="card-top">
-      <span class="tracking-label">ENVÍO</span>
+    <ion-card
+      [class.package-in-transit]="packageItem().status === 'IN_TRANSIT'"
+      [class.package-inspected]="packageItem().status === 'INSPECTED'"
+      [class.package-rejected]="packageItem().status === 'REJECTED'">
 
-      <span
-        class="priority-badge"
-        [class.priority-critical]="packageItem().priority === 'CRITICAL'"
-        [class.priority-standard]="packageItem().priority === 'STANDARD'"
-        [class.priority-low]="packageItem().priority === 'LOW'">
+      <ion-card-header>
 
-        @if (packageItem().priority === 'CRITICAL') {
-          Crítica
-        } @else if (packageItem().priority === 'STANDARD') {
-          Estándar
-        } @else {
-          Baja
-        }
+        <div class="card-top">
+          <span class="tracking-label">ENVÍO</span>
 
-      </span>
-    </div>
+          <span
+            class="priority-badge"
+            [class.priority-critical]="packageItem().priority === 'CRITICAL'"
+            [class.priority-standard]="packageItem().priority === 'STANDARD'"
+            [class.priority-low]="packageItem().priority === 'LOW'">
 
-    <ion-card-title>
-      {{ packageItem().trackingCode }}
-    </ion-card-title>
+            @if (packageItem().priority === 'CRITICAL') {
+              Crítica
+            } @else if (packageItem().priority === 'STANDARD') {
+              Estándar
+            } @else {
+              Baja
+            }
 
-  </ion-card-header>
+          </span>
+        </div>
 
-  <ion-card-content>
+        <ion-card-title>
+          {{ packageItem().trackingCode }}
+        </ion-card-title>
 
-    <div class="package-details">
+      </ion-card-header>
 
-      <div class="detail-block">
-        <span class="detail-label">DESTINO</span>
-        <span class="detail-value">
-          {{ packageItem().destinationHub }}
-        </span>
-      </div>
+      <ion-card-content>
 
-      <div class="detail-block">
-        <span class="detail-label">PESO</span>
-        <span class="detail-value">
-          {{ packageItem().weightKg }} kg
-        </span>
-      </div>
+        <div class="package-details">
 
-    </div>
+          <div class="detail-block">
+            <span class="detail-label">DESTINO</span>
+            <span class="detail-value">
+              {{ packageItem().destinationHub }}
+            </span>
+          </div>
 
-    <div class="status-row">
-      <span class="status-label-title">Estado</span>
+          <div class="detail-block">
+            <span class="detail-label">PESO</span>
+            <span class="detail-value">
+              {{ packageItem().weightKg }} kg
+            </span>
+          </div>
 
-      @if (packageItem().status === 'IN_TRANSIT') {
-        <span class="status-label status-in-transit">
-          En tránsito
-        </span>
-      } @else if (packageItem().status === 'INSPECTED') {
-        <span class="status-label status-inspected">
-          Inspeccionado
-        </span>
-      } @else {
-        <span class="status-label status-rejected">
-          Rechazado
-        </span>
-      }
+        </div>
 
-    </div>
+        <div class="status-row">
+          <span class="status-label-title">Estado</span>
 
-  </ion-card-content>
+          @if (packageItem().status === 'IN_TRANSIT') {
+            <span class="status-label status-in-transit">
+              En tránsito
+            </span>
+          } @else if (packageItem().status === 'INSPECTED') {
+            <span class="status-label status-inspected">
+              Inspeccionado
+            </span>
+          } @else {
+            <span class="status-label status-rejected">
+              Rechazado
+            </span>
+          }
 
-</ion-card>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </ion-item>
+
+  @if (packageItem().status === 'IN_TRANSIT') {
+
+    <ion-item-options side="end" class="package-actions">
+
+      <ion-item-option
+        color="success"
+        (click)="onInspect(slidingItem)">
+        Inspeccionar
+      </ion-item-option>
+
+      <ion-item-option
+        color="danger"
+        (click)="onReject(slidingItem)">
+        Rechazar
+      </ion-item-option>
+
+    </ion-item-options>
+
+  }
+
+</ion-item-sliding>
