@@ -1,0 +1,168 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tarjeta */
+
+ion-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(20, 36, 58, 0.10);
+  border: 1px solid #dce4ef;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ion-card:active {
+  transform: scale(0.99);
+}
+
+/* Color lateral por estado */
+
+.package-in-transit {
+  border-left: 6px solid #3978d5;
+}
+
+.package-inspected {
+  border-left: 6px solid #27a467;
+}
+
+.package-rejected {
+  border-left: 6px solid #d64555;
+}
+
+/* Cabecera */
+
+ion-card-header {
+  padding: 18px 18px 10px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tracking-label {
+  color: #8190a4;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+ion-card-title {
+  color: #17263c;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+/* Contenido */
+
+ion-card-content {
+  padding: 8px 18px 16px;
+}
+
+.package-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 4px 0 18px;
+}
+
+.detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #f3f6fa;
+  border-radius: 12px;
+}
+
+.detail-label {
+  color: #8290a4;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.detail-value {
+  color: #263a54;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Prioridad */
+
+.priority-badge {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.priority-critical {
+  background: #fff0ee;
+  color: #bd3d34;
+}
+
+.priority-standard {
+  background: #fff5df;
+  color: #946200;
+}
+
+.priority-low {
+  background: #e8f4ec;
+  color: #267346;
+}
+
+/* Estado */
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.status-label-title {
+  color: #53647a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.status-in-transit {
+  background: #e5efff;
+  color: #1d56a1;
+}
+
+.status-inspected {
+  background: #dcf5e8;
+  color: #176b3e;
+}
+
+.status-rejected {
+  background: #fde4e7;
+  color: #9f2738;
+}

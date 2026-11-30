@@ -1,30 +1,76 @@
-<ion-card>
+
+<ion-card
+  [class.package-in-transit]="packageItem().status === 'IN_TRANSIT'"
+  [class.package-inspected]="packageItem().status === 'INSPECTED'"
+  [class.package-rejected]="packageItem().status === 'REJECTED'">
+
   <ion-card-header>
+
+    <div class="card-top">
+      <span class="tracking-label">ENVÍO</span>
+
+      <span
+        class="priority-badge"
+        [class.priority-critical]="packageItem().priority === 'CRITICAL'"
+        [class.priority-standard]="packageItem().priority === 'STANDARD'"
+        [class.priority-low]="packageItem().priority === 'LOW'">
+
+        @if (packageItem().priority === 'CRITICAL') {
+          Crítica
+        } @else if (packageItem().priority === 'STANDARD') {
+          Estándar
+        } @else {
+          Baja
+        }
+
+      </span>
+    </div>
+
     <ion-card-title>
       {{ packageItem().trackingCode }}
     </ion-card-title>
+
   </ion-card-header>
 
   <ion-card-content>
-    <p><strong>Destino:</strong> {{ packageItem().destinationHub }}</p>
-    <p><strong>Peso:</strong> {{ packageItem().weightKg }} kg</p>
-    <p><strong>Prioridad:</strong> {{ packageItem().priority }}</p>
-    <p><strong>Estado:</strong> {{ packageItem().status }}</p>
 
-    @if (packageItem().status === 'IN_TRANSIT') {
-      <ion-button
-        expand="block"
-        color="success"
-        (click)="onInspect()">
-        Inspeccionar
-      </ion-button>
+    <div class="package-details">
 
-      <ion-button
-        expand="block"
-        color="danger"
-        (click)="onReject()">
-        Rechazar
-      </ion-button>
-    }
+      <div class="detail-block">
+        <span class="detail-label">DESTINO</span>
+        <span class="detail-value">
+          {{ packageItem().destinationHub }}
+        </span>
+      </div>
+
+      <div class="detail-block">
+        <span class="detail-label">PESO</span>
+        <span class="detail-value">
+          {{ packageItem().weightKg }} kg
+        </span>
+      </div>
+
+    </div>
+
+    <div class="status-row">
+      <span class="status-label-title">Estado</span>
+
+      @if (packageItem().status === 'IN_TRANSIT') {
+        <span class="status-label status-in-transit">
+          En tránsito
+        </span>
+      } @else if (packageItem().status === 'INSPECTED') {
+        <span class="status-label status-inspected">
+          Inspeccionado
+        </span>
+      } @else {
+        <span class="status-label status-rejected">
+          Rechazado
+        </span>
+      }
+
+    </div>
+
   </ion-card-content>
+
 </ion-card>

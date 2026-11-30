@@ -1,13 +1,23 @@
-import { Component, inject } from '@angular/core';
+
+import { Component, computed, inject, signal } from '@angular/core';
 import {
   IonHeader,
   IonToolbar,
   IonTitle,
-  IonContent
+  IonContent,
+  IonSearchbar,
+  IonItem,
+  IonSelect,
+  IonSelectOption,
+  IonList,
+  IonItemSliding,
+  IonItemOptions,
+  IonItemOption
 } from '@ionic/angular';
 
 import { PackageService } from '../services/package.service';
 import { PackageCardComponent } from '../components/package-card/package-card.component';
+import { WarehousePackage } from '../models/package.model';
 
 @Component({
   selector: 'app-home',
@@ -18,6 +28,14 @@ import { PackageCardComponent } from '../components/package-card/package-card.co
     IonToolbar,
     IonTitle,
     IonContent,
+    IonSearchbar,
+    IonItem,
+    IonSelect,
+    IonSelectOption,
+    IonList,
+    IonItemSliding,
+    IonItemOptions,
+    IonItemOption,
     PackageCardComponent
   ],
 })
@@ -27,12 +45,54 @@ export class HomePage {
 
   readonly packages = this.packageService.packages;
 
-  inspectPackage(id: string): void {
+  readonly searchTerm = signal('');
+
+  readonly selectedPriority = signal<WarehousePackage['priority'] | 'ALL'>('ALL');
+
+  readonly filteredPackages = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    const priority = this.selectedPriority();
+
+    return this.packages().filter(packageItem => {
+      const matchesSearch = packageItem.trackingCode
+        .toLowerCase()
+        .includes(term);
+
+      const matchesPriority = priority === 'ALL'
+        || packageItem.priority === priority;
+
+      return matchesSearch && matchesPriority;
+    });
+  });
+
+  onSearchChange(value: string | null | undefined): void {
+    this.searchTerm.set(value ?? '');
+  }
+
+  onPriorityChange(value: string | null | undefined): void {
+    if (
+      value === 'CRITICAL' ||
+      value === 'STANDARD' ||
+      value === 'LOW' ||
+      value === 'ALL'
+    ) {
+      this.selectedPriority.set(value);
+    }
+  }
+
+  async inspectPackage(
+    id: string,
+    slidingItem: IonItemSliding
+  ): Promise<void> {
+    await slidingItem.close();
     this.packageService.updateStatus(id, 'INSPECTED');
   }
 
-  rejectPackage(id: string): void {
+  async rejectPackage(
+    id: string,
+    slidingItem: IonItemSliding
+  ): Promise<void> {
+    await slidingItem.close();
     this.packageService.updateStatus(id, 'REJECTED');
   }
-
 }

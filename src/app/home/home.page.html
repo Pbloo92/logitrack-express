@@ -1,19 +1,101 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>LogiTrack Express</ion-title>
+
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-title>LogiTrack <span>Express</span></ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content class="dashboard-content">
 
-  <h2>Paquetes pendientes de inspección</h2>
+  <div class="dashboard-intro">
+    <p class="eyebrow">CENTRO DE OPERACIONES</p>
+    <h1>Control de paquetes</h1>
+    <p class="intro-description">
+      Gestiona la recepción, inspección y clasificación de mercancía.
+    </p>
+  </div>
 
-  @for (packageItem of packages(); track packageItem.id) {
-    <app-package-card
-      [packageItem]="packageItem"
-      (inspect)="inspectPackage($event)"
-      (reject)="rejectPackage($event)">
-    </app-package-card>
-  }
+  <div class="filters-container">
+
+    <div class="search-container">
+      <ion-searchbar
+        placeholder="Buscar código de seguimiento..."
+        debounce="0"
+        (ionInput)="onSearchChange($event.detail.value)">
+      </ion-searchbar>
+    </div>
+
+    <div class="priority-filter">
+      <ion-item lines="none">
+        <ion-select
+          label="Filtrar por prioridad"
+          labelPlacement="stacked"
+          placeholder="Todas las prioridades"
+          [value]="selectedPriority()"
+          (ionChange)="onPriorityChange($event.detail.value)">
+
+          <ion-select-option value="ALL">Todas las prioridades</ion-select-option>
+          <ion-select-option value="CRITICAL">Crítica</ion-select-option>
+          <ion-select-option value="STANDARD">Estándar</ion-select-option>
+          <ion-select-option value="LOW">Baja</ion-select-option>
+
+        </ion-select>
+      </ion-item>
+    </div>
+
+  </div>
+
+  <div class="list-heading">
+    <div>
+      <h2>Listado de mercancía</h2>
+      <p>Paquetes registrados en el sistema</p>
+    </div>
+
+    <div class="package-counter">
+      {{ filteredPackages().length }}
+      <span>paquetes</span>
+    </div>
+  </div>
+
+  <ion-list class="packages-list">
+
+    @for (packageItem of filteredPackages(); track packageItem.id) {
+
+      <ion-item-sliding #slidingItem class="package-sliding">
+
+        <ion-item lines="none" class="package-item">
+          <app-package-card
+            [packageItem]="packageItem">
+          </app-package-card>
+        </ion-item>
+
+        @if (packageItem.status === 'IN_TRANSIT') {
+          <ion-item-options side="end" class="package-actions">
+
+            <ion-item-option
+              color="success"
+              (click)="inspectPackage(packageItem.id, slidingItem)">
+              Inspeccionar
+            </ion-item-option>
+
+            <ion-item-option
+              color="danger"
+              (click)="rejectPackage(packageItem.id, slidingItem)">
+              Rechazar
+            </ion-item-option>
+
+          </ion-item-options>
+        }
+
+      </ion-item-sliding>
+
+    } @empty {
+      <div class="empty-state">
+        <h3>No hay paquetes disponibles</h3>
+        <p>Prueba a cambiar los filtros de búsqueda.</p>
+      </div>
+    }
+
+  </ion-list>
 
 </ion-content>
