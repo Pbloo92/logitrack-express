@@ -56,4 +56,14 @@ export class PackageService {
 
   readonly packages = this._packages.asReadonly();
 
+  updateStatus(id: string, status: WarehousePackage['status']): void {
+    this._packages.update(packages =>
+      packages.map(packageItem =>
+        packageItem.id === id
+          ? { ...packageItem, status }
+          : packageItem
+      )
+    );
+  }
+
 }
